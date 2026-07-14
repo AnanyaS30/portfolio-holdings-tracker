@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio Holdings Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Portfolio Holdings Tracker</h1>
+
+        <!-- Summary cards -->
+        <div class="summary-cards">
+            <div class="card">
+                <span class="label">Total Value</span>
+                <span class="value">${{ "%.2f"|format(summary.total_value) }}</span>
+            </div>
+            <div class="card">
+                <span class="label">Total Cost</span>
+                <span class="value">${{ "%.2f"|format(summary.total_cost) }}</span>
+            </div>
+            <div class="card {{ 'positive' if summary.total_gain >= 0 else 'negative' }}">
+                <span class="label">Gain / Loss</span>
+                <span class="value">
+                    {{ "%.2f"|format(summary.total_gain) }}
+                    ({{ "%.2f"|format(summary.total_gain_pct) }}%)
+                </span>
+            </div>
+        </div>
+
+        <!-- Allocation breakdown -->
+        <div class="allocation">
+            <h2>Allocation by Asset Class</h2>
+            {% if summary.allocation %}
+                {% for asset_class, pct in summary.allocation.items() %}
+                <div class="alloc-row">
+                    <span class="alloc-label">{{ asset_class }}</span>
+                    <div class="alloc-bar-bg">
+                        <div class="alloc-bar" style="width: {{ pct }}%;"></div>
+                    </div>
+                    <span class="alloc-pct">{{ pct }}%</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No holdings yet — add one below.</p>
+            {% endif %}
+        </div>
+
+        <!-- Holdings table -->
+        <h2>Holdings</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ticker</th>
+                    <th>Qty</th>
+                    <th>Buy Price</th>
+                    <th>Current Price</th>
+                    <th>Asset Class</th>
+                    <th>Market Value</th>
+                    <th>Gain/Loss</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for h in holdings %}
+                <tr>
+                    <td>{{ h.ticker }}</td>
+                    <td>{{ h.quantity }}</td>
+                    <td>${{ "%.2f"|format(h.buy_price) }}</td>
+                    <td>${{ "%.2f"|format(h.current_price) }}</td>
+                    <td>{{ h.asset_class }}</td>
+                    <td>${{ "%.2f"|format(h.market_value) }}</td>
+                    <td class="{{ 'positive' if h.gain_loss >= 0 else 'negative' }}">
+                        ${{ "%.2f"|format(h.gain_loss) }} ({{ h.gain_loss_pct }}%)
+                    </td>
+                    <td>
+                        <form action="{{ url_for('delete_holding', holding_id=h.id) }}" method="POST">
+                            <button type="submit" class="delete-btn">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Add holding form -->
+        <h2>Add a Holding</h2>
+        <form action="{{ url_for('add_holding') }}" method="POST" class="add-form">
+            <input type="text" name="ticker" placeholder="Ticker (e.g. AAPL)" required>
+            <input type="number" step="any" name="quantity" placeholder="Quantity" required>
+            <input type="number" step="any" name="buy_price" placeholder="Buy Price" required>
+            <input type="number" step="any" name="current_price" placeholder="Current Price" required>
+            <select name="asset_class">
+                <option value="Equity">Equity</option>
+                <option value="Bond">Bond</option>
+                <option value="Cash">Cash</option>
+                <option value="Alternative">Alternative</option>
+            </select>
+            <button type="submit">Add Holding</button>
+        </form>
+
+        <p class="api-note">
+            REST API also available: <code>GET/POST /api/holdings</code>,
+            <code>DELETE /api/holdings/&lt;id&gt;</code>, <code>GET /api/summary</code>
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 40px 20px;
+    color: #1f2937;
+}
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+h1 { margin-top: 0; color: #1f3864; }
+h2 { color: #1f3864; margin-top: 32px; }
+
+.summary-cards {
+    display: flex;
+    gap: 16px;
+    margin: 20px 0;
+}
+.card {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.card .label { font-size: 13px; color: #6b7280; }
+.card .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+.card.positive .value { color: #16a34a; }
+.card.negative .value { color: #dc2626; }
+
+.allocation { margin-top: 10px; }
+.alloc-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.alloc-label { width: 100px; font-size: 14px; }
+.alloc-bar-bg { flex: 1; background: #e5e7eb; border-radius: 6px; height: 10px; overflow: hidden; }
+.alloc-bar { background: #1f3864; height: 100%; }
+.alloc-pct { width: 50px; text-align: right; font-size: 13px; color: #6b7280; }
+.empty { color: #9ca3af; font-style: italic; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }
+th { color: #6b7280; font-weight: 600; font-size: 12px; text-transform: uppercase; }
+.positive { color: #16a34a; }
+.negative { color: #dc2626; }
+.delete-btn {
+    background: #fee2e2; color: #b91c1c; border: none;
+    padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+.add-form input, .add-form select {
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.add-form button {
+    background: #1f3864;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.api-note { margin-top: 24px; font-size: 12px; color: #9ca3af; }
+.api-note code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
